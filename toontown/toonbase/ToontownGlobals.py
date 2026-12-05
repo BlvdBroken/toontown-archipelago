@@ -105,7 +105,7 @@ PassiveHealPercentage = .10  # How much percentage of laff should toons regen pa
 MaxCarryLimit = 100
 MaxQuestCarryLimit = 6
 CogMoneyDropChance = 0.95  # What percent chance to drop jellybeans as a reward per cog?
-CogMoneyBonusChance = 0.30
+CogMoneyBonusChance = 0.50
 CogMoneyDropRange = (25, 35)  # How many jellybeans do we reward per cog? (Assuming we rolled the chance for it)
 CogImmuneColor = Vec4(1, 1, 1, 1)
 CogImmuneGlowColor = CogImmuneColor - Vec4(0, 0, 0, 0.5)
@@ -1659,15 +1659,15 @@ PUTTER_KEY = 38
 from ..archipelago.definitions import util
 from apworld.toontown import locations
 ZONE_TO_CHECK_COST = {
-    ToontownCentral: 1600,
-    DonaldsDock: 2600,
-    DaisyGardens: 3600,
-    MinniesMelodyland: 4600,
-    TheBrrrgh: 5600,
-    DonaldsDreamland: 6600
+    ToontownCentral: (800, 2400, 1600),
+    DonaldsDock: (1800, 3400, 2600),
+    DaisyGardens: (2800, 4400, 3600),
+    MinniesMelodyland: (3800, 5400, 4600),
+    TheBrrrgh: (4800, 6400, 5600),
+    DonaldsDreamland: (5800, 7400, 6600)
 }
 PRICE_RANDO_MIN = -750
-PRICE_RANDO_MAX = 1300
+PRICE_RANDO_MAX = 1100
 ZONE_TO_ID_TO_CHECK = {
         ToontownCentral: {1: locations.ToontownLocationName.TTC_SHOP_1.value,
                           2: locations.ToontownLocationName.TTC_SHOP_2.value,
@@ -1694,6 +1694,20 @@ ZONE_TO_ID_TO_CHECK = {
                            3: locations.ToontownLocationName.DDL_SHOP_3.value,
                            },
 }
+ARCHI_JUMP_ZONE_TO_LOCATION = {
+        ToontownCentral: util.ap_location_name_to_id(locations.ToontownLocationName.FLYING_TREASURE_TTC.value),
+        DonaldsDock: util.ap_location_name_to_id(locations.ToontownLocationName.FLYING_TREASURE_DD.value),
+        DaisyGardens: util.ap_location_name_to_id(locations.ToontownLocationName.FLYING_TREASURE_DG.value),
+        MinniesMelodyland: util.ap_location_name_to_id(locations.ToontownLocationName.FLYING_TREASURE_MML.value),
+        TheBrrrgh: util.ap_location_name_to_id(locations.ToontownLocationName.FLYING_TREASURE_TB.value),
+        DonaldsDreamland: util.ap_location_name_to_id(locations.ToontownLocationName.FLYING_TREASURE_DDL.value),
+        OutdoorZone: util.ap_location_name_to_id(locations.ToontownLocationName.FLYING_TREASURE_AA.value),
+        GoofySpeedway: util.ap_location_name_to_id(locations.ToontownLocationName.FLYING_TREASURE_GS.value),
+        SellbotHQ: util.ap_location_name_to_id(locations.ToontownLocationName.FLYING_TREASURE_SBHQ.value),
+        CashbotHQ: util.ap_location_name_to_id(locations.ToontownLocationName.FLYING_TREASURE_CBHQ.value),
+        LawbotHQ:  util.ap_location_name_to_id(locations.ToontownLocationName.FLYING_TREASURE_LBHQ.value),
+        BossbotHQ: util.ap_location_name_to_id(locations.ToontownLocationName.FLYING_TREASURE_BBHQ.value),
+    }
 ARCHI_CODE_TO_LOCATION = {
         ToontownCentral: [util.ap_location_name_to_id(locations.ToontownLocationName.TTC_TREASURE_1.value),
                           util.ap_location_name_to_id(locations.ToontownLocationName.TTC_TREASURE_2.value),

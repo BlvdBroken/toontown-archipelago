@@ -374,7 +374,6 @@ class DistributedToon(DistributedPlayer.DistributedPlayer, Toon.Toon, Distribute
                 base.cr.onlinePlayerManager.cacheOnlineToon(self, overwrite=True)
                 messenger.send(f"{self.getDoId()}-postGenerate", [self.getDoId()])
 
-
     def _handleClientCleanup(self):
         if self.track != None:
             DelayDelete.cleanupDelayDeletes(self.track)
@@ -431,10 +430,10 @@ class DistributedToon(DistributedPlayer.DistributedPlayer, Toon.Toon, Distribute
         self.has90 = value
 
     def considerCapacityRewardMessage75(self):
-        self.displayWhisper(0, "You've reached 75 Gag capacity, individual Gag capacities increased!", WhisperType.WTSystem)
+        self.displayWhisper(0, "You've reached 85 Gag capacity, individual Gag capacities increased!", WhisperType.WTSystem)
 
     def considerCapacityRewardMessage90(self):
-        self.displayWhisper(0, "You've reached 90 Gag capacity, individual Gag capacities further increased!", WhisperType.WTSystem)
+        self.displayWhisper(0, "You've reached 95 Gag capacity, individual Gag capacities further increased!", WhisperType.WTSystem)
 
     def setExperience(self, experience):
         self.experience = Experience.Experience(experience, self)
@@ -1243,6 +1242,14 @@ class DistributedToon(DistributedPlayer.DistributedPlayer, Toon.Toon, Distribute
         if base.apSounds:
             soundEffect = base.loader.loadSfx(sound)
             base.playSfx(soundEffect)
+
+    def enableAPJump(self):
+        if base.localAvatar == self:
+            base.localAvatar.enableAPJumpControl()
+
+    def disableJump(self):
+        if base.localAvatar == self:
+            base.localAvatar.disableJumpControl()
 
     def setCustomMessages(self, customMessages):
         self.customMessages = customMessages

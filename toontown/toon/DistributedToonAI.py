@@ -1461,6 +1461,17 @@ class DistributedToonAI(DistributedPlayerAI.DistributedPlayerAI, DistributedSmoo
         parts[dept] = parts[dept] | part
         self.b_setCogParts(parts)
 
+    def giveCogPartAP(self, dept):
+        for _ in range(2):
+            nextPart = None
+            for partTypeId in self.partTypeIds[ToontownGlobals.FT_FullSuit]:
+                nextPart = CogDisguiseGlobals.getNextPart(self.getCogParts(), partTypeId, dept)
+                if nextPart:
+                     break
+
+            if nextPart:
+                self.giveCogPart(nextPart, dept)
+
     def hasCogPart(self, part, dept):
         dept = CogDisguiseGlobals.dept2deptIndex(dept)
         if self.cogParts[dept] & part:
@@ -1871,6 +1882,12 @@ class DistributedToonAI(DistributedPlayerAI.DistributedPlayerAI, DistributedSmoo
 
     def playSound(self, sound):
         self.sendUpdate('playSound', [sound])
+
+    def enableAPJump(self):
+        self.sendUpdate('enableAPJump', [])
+
+    def disableJump(self):
+        self.sendUpdate('disableJump', [])
 
     def b_setSlotName(self, slotName):
         self.setSlotName(slotName)
@@ -2482,7 +2499,7 @@ class DistributedToonAI(DistributedPlayerAI.DistributedPlayerAI, DistributedSmoo
         self.ap_addMoney(deltaMoney)
         self.b_setMoney(pocketMoney)
 
-    def takeMoney(self, deltaMoney, isLocalChange=True):
+    def takeMoney(self, deltaMoney, isLocalChange=True, isShop=False):
         totalMoney = self.money
         if isLocalChange:
             self.archipelago_session.toon_change_money((deltaMoney * -1), isLocalChange)
@@ -2491,7 +2508,17 @@ class DistributedToonAI(DistributedPlayerAI.DistributedPlayerAI, DistributedSmoo
             return False
         self.ap_takeMoney(deltaMoney)
         self.b_setMoney(self.money - deltaMoney)
+        if isShop:
+            self.pullMoneyFromBank(deltaMoney)
         return True
+
+    def pullMoneyFromBank(self, amount):
+        if self.getBankMoney() == 0:
+            return
+        moneyPulled = min(self.getBankMoney(), amount)
+        self.b_setBankMoney(self.getBankMoney() - moneyPulled)
+        # Setting isLocalChange to false here prevents the refill from giving a positive ringlink
+        self.addMoney(moneyPulled, isLocalChange=False)
 
     def b_setMoney(self, money):
         if bboard.get('autoRich-%s' % self.doId, False):
@@ -4815,7 +4842,7 @@ class DistributedToonAI(DistributedPlayerAI.DistributedPlayerAI, DistributedSmoo
         self.b_setMaxMoney(1000)
         self.b_setMoney(100)
         self.b_setBankMoney(0)
-        self.b_setMaxBankMoney(0)
+        self.b_setMaxBankMoney(1000)
 
         # Activities
         self.b_setTickets(0)

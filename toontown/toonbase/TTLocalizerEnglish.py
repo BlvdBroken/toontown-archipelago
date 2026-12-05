@@ -3151,10 +3151,10 @@ FADoorCodes_DEFEAT_FLUNKY_TOM = 'Walk up to that Flunky to battle him!'
 FADoorCodes_TALK_TO_HQ_TOM = 'Go get your reward from Toon Headquarters!'
 FADoorCodes_SUIT_APPROACHING = None
 FADoorCodes_BUILDING_TAKEOVER = "Watch out! There's a Cog in there!"
-FADoorCodes_SB_DISGUISE_INCOMPLETE = "You'll get caught going in there as a Toon! You need to receive your Sellbot Disguise first!\n\nHint for your Sellbot Disguise if you can't find it."
-FADoorCodes_CB_DISGUISE_INCOMPLETE = "You'll get caught going in there as a Toon! You need to receive your Cashbot Disguise first!\n\nHint for your Cashbot Disguise if you can't find it."
-FADoorCodes_LB_DISGUISE_INCOMPLETE = "You'll get caught going in there as a Toon! You need to receive your Lawbot Disguise first!\n\nHint for your Lawbot Disguise if you can't find it."
-FADoorCodes_BB_DISGUISE_INCOMPLETE = "You'll get caught going in there as a Toon! You need to receive your Bossbot Disguise first!\n\nHint for your Bossbot Disguise if you can't find it."
+FADoorCodes_SB_DISGUISE_INCOMPLETE = "You'll get caught going in there as a Toon! You need to finish your Sellbot Disguise first!"
+FADoorCodes_CB_DISGUISE_INCOMPLETE = "You'll get caught going in there as a Toon! You need to finish your Cashbot Disguise first!"
+FADoorCodes_LB_DISGUISE_INCOMPLETE = "You'll get caught going in there as a Toon! You need to finish your Lawbot Disguise first!"
+FADoorCodes_BB_DISGUISE_INCOMPLETE = "You'll get caught going in there as a Toon! You need to finish your Bossbot Disguise first!"
 
 FADoorCodes_TTC_ACCESS_MISSING = "You don't have clearance for this HQ yet!\n\nYou need enough Toontown Central Access Keys before you can enter and complete toontasks here."
 FADoorCodes_DD_ACCESS_MISSING = "You don't have clearance for this HQ yet!\n\nYou need enough Donald's Dock Access Keys before you can enter and complete toontasks here."
@@ -5413,9 +5413,9 @@ RaceGameBackThreeSpaces = ' back 3 spaces'
 RaceGameOthersForwardThree = ' all others forward \n3 spaces'
 RaceGameOthersBackThree = 'all others back \n3 spaces'
 RaceGameInstantWinner = 'Instant Winner!'
-RaceGameJellybeans2 = '2 jellybeans'
-RaceGameJellybeans4 = '4 jellybeans'
-RaceGameJellybeans10 = '10 jellybeans!'
+RaceGameJellybeans2 = '200 jellybeans'
+RaceGameJellybeans4 = '400 jellybeans'
+RaceGameJellybeans10 = '1000 jellybeans!'
 RingGameTitle = 'Ring Game'
 RingGameInstructionsSinglePlayer = 'Try to swim through as many of the %s rings as you can.  Use the arrow keys to swim.'
 RingGameInstructionsMultiPlayer = 'Try to swim through the %s rings.  Other players will try for the other colored rings.  Use the arrow keys to swim.'
@@ -9978,6 +9978,7 @@ OptionNames = {
     "sprint_mode": "Sprint Mode",
     "fovEffects": "Sprinting FOV Effects",
     'new-popup': "AP Connect Intro Popup",
+    'show-glitched-logic': "Show Glitched Logic Checks",
     "cam-toggle-lock": "Camera Toggle Lock",
     "speedchat-style": "Speedchat Color",
     'discord-rich-presence': 'Discord Rich Presence',
@@ -10009,10 +10010,11 @@ OptionNames = {
     "QUEST_HOTKEY": "ToonTask Hotkey",
     "GALLERY_HOTKEY": "Cog Gallery Hotkey",
     "LOCATIONS_HOTKEY": "Location Tracker Hotkey",
+    "ITEMS_HOTKEY": "Item/Hint Tracker Hotkey",
     "ELEVATOR_HOTKEY": "Skip Elevator Timer Hotkey",
     "CRANE_GRAB_KEY": "Crane Grab Key",
-    "ACTION_BUTTON": "Action Button",
-    "SECONDARY_ACTION": "Secondary Action Button",
+    "ACTION_BUTTON": "Charged Pie Throw",
+    "SECONDARY_ACTION": "Low Power Pie Throw",
     "CHAT_HOTKEY": "Chat Button",
 
     # Video

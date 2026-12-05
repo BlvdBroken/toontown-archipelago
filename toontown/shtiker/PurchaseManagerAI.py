@@ -230,7 +230,7 @@ class PurchaseManagerAI(DistributedObjectAI.DistributedObjectAI):
                             self.notify.warning('Bad report state: ' + str(self.playersReported[avIndex]))
                         else:
                             av.d_setInventory(av.inventory.makeNetString())
-                            av.takeMoney(newMoney - currentMoney)
+                            av.takeMoney(newMoney - currentMoney, isShop=True)
                     else:
                         self.air.writeServerEvent('suspicious', avId, 'PurchaseManager.setInventory invalid purchase')
                         self.notify.warning('Avatar ' + str(avId) + ' attempted an invalid purchase.')
@@ -243,6 +243,15 @@ class PurchaseManagerAI(DistributedObjectAI.DistributedObjectAI):
             self.air.writeServerEvent('suspicious', avId, 'PurchaseManager.setInventory not receiving inventory')
             self.notify.warning('Not receiving inventory. Ignored ' + str(avId) + "'s request")
         return
+
+    def setExitFastRestocked(self):
+        avId = self.air.getAvatarIdFromSender()
+        if avId in self.air.doId2do:
+            av = self.air.doId2do[avId]
+            avIndex = self.findAvIndex(avId)
+            self.playersReported[avIndex] = PURCHASE_REPORTED_STATE
+            if self.getNumUnreported() == 0:
+                self.shutDown()
 
     def d_setPurchaseExit(self):
         self.sendUpdate('setPurchaseExit', [])

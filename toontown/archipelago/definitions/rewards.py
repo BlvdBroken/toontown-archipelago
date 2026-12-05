@@ -114,10 +114,10 @@ class GagCapacityReward(APReward):
     def apply(self, av: "DistributedToonAI"):
         new_carry = av.maxCarry + self.amount
         av.b_setMaxCarry(new_carry)
-        if new_carry >= 75 and av.has75 == 0:
+        if new_carry >= 85 and av.has75 == 0:
             av.b_setHas75Capacity(1)
             av.d_considerCapacityRewardMessage75()
-        if new_carry >= 90 and av.has90 == 0:
+        if new_carry >= 95 and av.has90 == 0:
             av.b_setHas90Capacity(1)
             av.d_considerCapacityRewardMessage90()
 
@@ -137,6 +137,23 @@ class JellybeanJarUpgradeReward(APReward):
     def apply(self, av: "DistributedToonAI"):
         av.b_setMaxMoney(av.maxMoney + self.amount)
         av.addMoney(self.amount)
+
+
+class JellybeanBankUpgradeReward(APReward):
+    def __init__(self, amount: int):
+        self.amount: int = amount
+
+    def formatted_header(self) -> str:
+        return global_text_properties.get_raw_formatted_string([
+            MinimalJsonMessagePart("Store "),
+            MinimalJsonMessagePart(f"+{self.amount}", color='green'),
+            MinimalJsonMessagePart(" more beans in the\nbank at your Estate!"),
+            MinimalJsonMessagePart("!"),
+        ])
+
+    def apply(self, av: "DistributedToonAI"):
+        av.b_setMaxBankMoney(av.getMaxBankMoney() + self.amount)
+
 
 class TaskCapacityReward(APReward):
     
@@ -618,6 +635,34 @@ class CogDisguiseReward(APReward):
         av.b_setCogParts(parts)
 
 
+class CogPartReward(APReward):
+    BOSSBOT = 0
+    LAWBOT = 1
+    CASHBOT = 2
+    SELLBOT = 3
+
+    ENUM_TO_NAME = {
+        BOSSBOT: "Bossbot",
+        LAWBOT: "Lawbot",
+        CASHBOT: "Cashbot",
+        SELLBOT: "Sellbot",
+    }
+
+    def __init__(self, dept: int):
+        self.dept: int = dept
+
+    def formatted_header(self) -> str:
+        dept = self.ENUM_TO_NAME[self.dept]
+        return global_text_properties.get_raw_formatted_string([
+            MinimalJsonMessagePart("You were given a\n"),
+            MinimalJsonMessagePart(f"{dept} Disguise Part", color='plum'),
+            MinimalJsonMessagePart("!"),
+        ])
+
+    def apply(self, av: "DistributedToonAI"):
+        av.giveCogPartAP(self.dept)
+
+
 class JellybeanReward(APReward):
 
     def __init__(self, amount: int):
@@ -632,6 +677,19 @@ class JellybeanReward(APReward):
 
     def apply(self, av: "DistributedToonAI"):
         av.addMoney(self.amount)
+
+
+class JumpReward(APReward):
+
+    def formatted_header(self) -> str:
+        return global_text_properties.get_raw_formatted_string([
+            MinimalJsonMessagePart("A new spring in your step!\nYou can now "),
+            MinimalJsonMessagePart("Jump", color='plum'),
+            MinimalJsonMessagePart("!"),
+        ])
+
+    def apply(self, av: "DistributedToonAI"):
+        av.enableAPJump()
 
 
 class FishReward(APReward):
@@ -1064,10 +1122,14 @@ ITEM_NAME_TO_AP_REWARD: [str, APReward] = {
     ToontownItemName.DMG_BOOST_2.value: DmgBoostReward(2),
     ToontownItemName.DMG_BOOST_3.value: DmgBoostReward(3),
     ToontownItemName.DMG_BOOST_4.value: DmgBoostReward(4),
+    ToontownItemName.GAG_CAPACITY_2.value: GagCapacityReward(2),
+    ToontownItemName.GAG_CAPACITY_3.value: GagCapacityReward(3),
     ToontownItemName.GAG_CAPACITY_5.value: GagCapacityReward(5),
     ToontownItemName.GAG_CAPACITY_10.value: GagCapacityReward(10),
     ToontownItemName.GAG_CAPACITY_15.value: GagCapacityReward(15),
     ToontownItemName.MONEY_CAP_1000.value: JellybeanJarUpgradeReward(1000),
+    ToontownItemName.BANK_CAP_1500.value: JellybeanBankUpgradeReward(1500),
+    ToontownItemName.BANK_CAP_3000.value: JellybeanBankUpgradeReward(3000),
     ToontownItemName.TASK_CAPACITY.value: TaskCapacityReward(1),
     ToontownItemName.TOONUP_FRAME.value: GagTrainingFrameReward(GagTrainingFrameReward.TOONUP),
     ToontownItemName.TRAP_FRAME.value: GagTrainingFrameReward(GagTrainingFrameReward.TRAP),
@@ -1132,11 +1194,16 @@ ITEM_NAME_TO_AP_REWARD: [str, APReward] = {
     ToontownItemName.CASHBOT_DISGUISE.value: CogDisguiseReward(CogDisguiseReward.CASHBOT),
     ToontownItemName.LAWBOT_DISGUISE.value: CogDisguiseReward(CogDisguiseReward.LAWBOT),
     ToontownItemName.BOSSBOT_DISGUISE.value: CogDisguiseReward(CogDisguiseReward.BOSSBOT),
+    ToontownItemName.SELLBOT_DISGUISE_PART.value: CogPartReward(CogPartReward.SELLBOT),
+    ToontownItemName.CASHBOT_DISGUISE_PART.value: CogPartReward(CogPartReward.CASHBOT),
+    ToontownItemName.LAWBOT_DISGUISE_PART.value: CogPartReward(CogPartReward.LAWBOT),
+    ToontownItemName.BOSSBOT_DISGUISE_PART.value: CogPartReward(CogPartReward.BOSSBOT),
     ToontownItemName.MONEY_150.value: JellybeanReward(150),
     ToontownItemName.MONEY_400.value: JellybeanReward(400),
     ToontownItemName.MONEY_700.value: JellybeanReward(700),
     ToontownItemName.MONEY_1000.value: JellybeanReward(1000),
     ToontownItemName.FISH.value: FishReward(),
+    ToontownItemName.JUMP.value: JumpReward(),
     ToontownItemName.XP_10.value: GagExpBundleAward(10),
     ToontownItemName.XP_15.value: GagExpBundleAward(15),
     ToontownItemName.XP_20.value: GagExpBundleAward(20),

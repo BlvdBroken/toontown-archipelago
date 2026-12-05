@@ -1,5 +1,5 @@
 # Server settings
-version v0.20.3 Alpha
+version v0.21.1 Alpha
 
 
 server-version tt-ap-edition
@@ -20,6 +20,7 @@ notify-timestamp false
 default-directnotify-level info
 
 # Window settings
+plugin-path .
 load-display pandagl
 window-title Toontown: Archipelago
 win-origin -2 -2
