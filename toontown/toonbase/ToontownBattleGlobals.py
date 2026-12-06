@@ -51,13 +51,13 @@ PropTypeToTrackBonus = {AnimPropTypes.Hydrant: SQUIRT_TRACK,
                         AnimPropTypes.Mailbox: THROW_TRACK,
                         AnimPropTypes.Trashcan: HEAL_TRACK}
 Levels = [
-          [0, 10, 40, 300, 1500, 4000, 10000],
-          [0, 10, 40, 300, 1500, 4000, 10000],
-          [0, 10, 40, 300, 1500, 4000, 10000],
-          [0, 10, 40, 300, 1500, 4000, 10000],
-          [0, 10, 40, 300, 1500, 4000, 10000],
-          [0, 10, 40, 300, 1500, 4000, 10000],
-          [0, 10, 40, 300, 1500, 4000, 10000]
+          [0, 10, 40, 300, 1500, 4000, 100000],
+          [0, 10, 40, 300, 1500, 4000, 100000],
+          [0, 10, 40, 300, 1500, 4000, 100000],
+          [0, 10, 40, 300, 1500, 4000, 100000],
+          [0, 10, 40, 300, 1500, 4000, 100000],
+          [0, 10, 40, 300, 1500, 4000, 100000],
+          [0, 10, 40, 300, 1500, 4000, 100000]
 ]
 
 regMaxSkill = 20000
@@ -262,7 +262,7 @@ AvPropStringsSingular = TTLocalizer.BattleGlobalAvPropStringsSingular
 AvPropStringsPlural = TTLocalizer.BattleGlobalAvPropStringsPlural
 
 AvPropAccuracy = (
-    (100, 100, 100, 100, 100, 100, 100),  # Toonup
+    (50, 50, 50, 50, 50, 50, 50),  # Toonup
     (100, 100, 100, 100, 100, 100, 100),  # Trap
     (70, 70, 70, 70, 70, 70, 95),   # Lure
     (95, 95, 95, 95, 95, 95, 95),   # Sound

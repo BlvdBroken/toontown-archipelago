@@ -72,7 +72,7 @@ class LaffBoostReward(APReward):
 
     def formatted_header(self) -> str:
         return global_text_properties.get_raw_formatted_string([
-            MinimalJsonMessagePart("Increased your\nmax laff by "),
+            MinimalJsonMessagePart("Increased your\ngirth by "),
             MinimalJsonMessagePart(f"+{self.amount}", color='green'),
             MinimalJsonMessagePart("!"),
         ])
@@ -702,8 +702,9 @@ class FishReward(APReward):
         ])
 
     def apply(self, av: "DistributedToonAI"):
-        money_added = random.randint(1, 230)
-        av.addMoney(money_added)
+        av.doCogInvasion('f')
+        av.promote('c')
+        av.addCheckedLocations(random.randint(130,224))
         sounds = ["phase_4/audio/sfx/fish.ogg", "phase_4/audio/sfx/ykwtm.ogg"]
         sound = random.choice(sounds)
         av.playSound(sound)

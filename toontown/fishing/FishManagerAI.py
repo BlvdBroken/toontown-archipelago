@@ -74,7 +74,7 @@ class FishManagerAI:
         return rng < threshold
 
     def addNewSpeciesPity(self, av):
-        pity = (av.slotData.get('fish_pity', 25) / 50000)
+        pity = (av.slotData.get('fish_pity', 25) / 1436)
 
         # Add the pity
         oldPity = self.newSpeciesPity.get(av.doId, 0)

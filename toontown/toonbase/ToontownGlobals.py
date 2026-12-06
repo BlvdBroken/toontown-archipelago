@@ -1666,8 +1666,13 @@ ZONE_TO_CHECK_COST = {
     TheBrrrgh: (4800, 6400, 5600),
     DonaldsDreamland: (5800, 7400, 6600)
 }
+<<<<<<< Updated upstream
 PRICE_RANDO_MIN = -750
 PRICE_RANDO_MAX = 1100
+=======
+PRICE_RANDO_MIN = 1400
+PRICE_RANDO_MAX = 1400
+>>>>>>> Stashed changes
 ZONE_TO_ID_TO_CHECK = {
         ToontownCentral: {1: locations.ToontownLocationName.TTC_SHOP_1.value,
                           2: locations.ToontownLocationName.TTC_SHOP_2.value,
